@@ -1,0 +1,9 @@
+{
+  "run_id": "run_a",
+  "topic": "task-adaptive temperature for InfoNCE",
+  "venue": "neurips_2026_ws",
+  "domain": "ml",
+  "effort": "lite",
+  "created_at": 1714000000,
+  "llm_provider": "deepseek"
+}

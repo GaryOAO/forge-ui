@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "verdict": "PASS",
+  "summary": "Attacker memo countered.",
+  "atomic_points": [
+    {"id": 1, "claim": "Narrow eval", "status": "answered", "evidence": "3 datasets in appendix"}
+  ]
+}

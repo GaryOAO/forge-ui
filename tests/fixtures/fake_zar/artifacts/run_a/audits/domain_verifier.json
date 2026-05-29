@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "verdict": "PASS",
+  "summary": "All ML domain checks passed.",
+  "reports": [{"name": "metric_keys", "verdict": "PASS"}]
+}

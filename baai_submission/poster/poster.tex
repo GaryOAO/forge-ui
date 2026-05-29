@@ -1,0 +1,155 @@
+\documentclass[a0paper,portrait]{article}
+\usepackage[margin=2.5cm,paperwidth=84.1cm,paperheight=118.9cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+
+% Color palette (Forge light theme)
+\definecolor{accentamber}{HTML}{9A6700}
+\definecolor{softamber}{HTML}{FAF3E7}
+\definecolor{accentred}{HTML}{9F1A1A}
+\definecolor{accentgreen}{HTML}{1B7F3A}
+\definecolor{accentnavy}{HTML}{1F3A8A}
+\definecolor{wash}{HTML}{FAFAFA}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{linecol}{HTML}{DDDDDD}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% Section: heavy bold + colored underline
+\titleformat{\section}{\Huge\bfseries\color{accentnavy}}{}{0pt}{}[\vspace{4pt}\hrule height 2pt]
+\titleformat{\subsection}{\LARGE\bfseries}{}{0pt}{}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{2cm}
+
+\begin{document}
+
+% =============== TITLE BLOCK ===============
+\begin{center}
+{\fontsize{72pt}{82pt}\selectfont\bfseries\color{accentnavy} Forge}\\[10pt]
+{\fontsize{40pt}{50pt}\selectfont\bfseries A Fully Automated Research System with}\\[6pt]
+{\fontsize{40pt}{50pt}\selectfont\bfseries Closed-Loop Adversarial Review and Honest Limitation Reporting}\\[20pt]
+{\Huge BAAI Agent4S Challenge 2026 \quad\textbar\quad \texttt{anonymous@baai.org}}
+\end{center}
+\vspace{6pt}
+\noindent\textcolor{linecol}{\rule{\linewidth}{2pt}}
+\vspace{12pt}
+
+% =============== THE QUESTION ===============
+{\Large\itshape\color{muted}
+``What does it actually mean for adversarial review to be useful?''
+}\\[12pt]
+{\LARGE\bfseries We argue it must do two things: \textcolor{accentamber}{find problems} \textbf{and} \textcolor{accentgreen}{solve them}.}\\[6pt]
+{\large\color{muted} Most AI scientists halt on audit fail or silently publish unaudited claims. Forge \textbf{closes the loop}.}
+
+\vspace{30pt}
+
+% =============== MAIN 2-COL ===============
+\begin{multicols}{2}
+
+% --- LEFT COL ---
+\section{The Closed Loop}
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/fig1_pipeline.pdf}
+\end{center}
+\vspace{8pt}
+
+After every paper draft (\textbf{P5}), five independent audits + 6-dim peer review run. Each verdict becomes a \textbf{structured} \texttt{revision\_hint} (source, severity, target, issue, suggestion).
+
+\medskip
+\textbf{P5b Revision} (new) consumes all hints \& patches \texttt{paper.tex}:
+
+\begin{itemize}[leftmargin=14pt, itemsep=2pt]
+  \item \textbf{Revise mode} --- narrow scope, weaken unsupported claims, fix numbers to match \texttt{metrics.json}.
+  \item \textbf{Accept-with-limitations mode} (when budget $K$ exhausted) --- emit \texttt{\textbackslash section\{Limitations\}}, one bullet per unresolved hint.
+\end{itemize}
+
+\textbf{Hard rules:} never invent evidence, never change a number, never drop supported claims.
+
+\bigskip
+\section{Five Independent Audits}
+
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.65\linewidth}@{}}
+\toprule
+\textbf{Audit} & \textbf{Checks}\\
+\midrule
+Domain Verifier & deterministic ML sanity (acc $\in [0,1]$, no NaN)\\
+Claim--Evidence & \texttt{support\_ratio} = supported / total claims\\
+Paper-Claim & 7 fraud patterns: inflation, cherry-pick, scope overclaim\ldots\\
+Citation Audit & every \texttt{\textbackslash cite} key matches \texttt{selected\_refs.json}\\
+Kill-Argument & adversarial 200-word memo + atomic-point adjudicator\\
+\bottomrule
+\end{tabular}
+\normalsize
+\bigskip
+
+\columnbreak
+
+% --- RIGHT COL ---
+\section{Case Study: An Honest Negative Paper}
+
+\textbf{Topic:} \emph{warmup-cosine ablation for InfoNCE temperature on CIFAR-10 ResNet-18}\\
+\textbf{Effort:} lite ($K{=}1$) \quad\textbf{Wall-clock:} 50 min \quad\textbf{Cost:} \$0.10 \quad\textbf{Tokens:} 139{,}559
+
+\medskip
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\small
+\textbf{Round 0:}\quad CE \textcolor{accentred}{FAIL} 12/22 $\cdot$ KA \textcolor{accentred}{FAIL} 6 atomic $\cdot$ P6 avg \textbf{2.00/5}\\
+\hspace*{1em}$\Rightarrow$ \textbf{12 blocking hints collected}\\[3pt]
+\textbf{P5b Revise (round 1):}\quad claims 22$\rightarrow$23, scope narrowed\\[3pt]
+\textbf{Round 1 re-audit:}\quad CE \textcolor{accentred}{FAIL} 11/23 $\cdot$ KA \textcolor{accentred}{FAIL} $\cdot$ P6 avg 2.17/5\\
+\hspace*{1em}$\Rightarrow$ \textbf{budget exhausted ($r{=}2 > K{=}1$)}\\[3pt]
+\textbf{P5b Accept-with-limitations:}\quad emitted 12-bullet \texttt{\textbackslash section\{Limitations\}}\\
+\hspace*{1em}every bullet \textbf{traceable} to a specific audit hint
+\end{minipage}}
+\end{center}
+
+\medskip
+
+\textbf{Every Limitations bullet is auditable.} The bullet ``Claim support: only 48\% of claims directly supported'' carries the \emph{exact} \texttt{support\_ratio = 11/23 = 47.8\%} from \texttt{claim\_evidence\_v2.json}. The LLM is \textbf{forbidden} from inventing limitations the audit chain did not raise.
+
+\bigskip
+
+\section{Transparent UI}
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/fig2_ui_full.png}
+\end{center}
+
+\textbf{Chat-style timeline} (Lemma-inspired): every phase a card, every tool call a clickable button.
+
+\textbf{Per-call detail drawer:} click any LLM/search/tool card $\rightarrow$ right drawer shows full system/user/output prompts, durations, token counts (when \texttt{ZAR\_CAPTURE\_LLM\_IO=1}).
+
+\textbf{Live status bar:} server port + uptime + alive workers + CPU/MEM/GPU bars (5s poll, amber $\geq 65\%$, red $\geq 85\%$).
+
+\textbf{Smart UX:} auto-truncated titles, Pause dialog with GPU-can't-resume warning, Connection-lost banner, animated revision pill.
+
+\end{multicols}
+
+\vspace{18pt}
+\noindent\textcolor{linecol}{\rule{\linewidth}{2pt}}
+\vspace{6pt}
+
+% =============== FOOTER ===============
+\begin{center}
+\Large
+\textbf{Contributions:} closed-loop adversarial review $\cdot$ \texttt{revision\_hint} schema $\cdot$ \texttt{accept\_with\_limitations} fallback $\cdot$ transparent inspection UI\\[6pt]
+\textbf{Code \& artefacts:} \texttt{https://github.com/<TBD>/Forge} \quad \textbf{Demo video:} \texttt{<TBD>} \quad \textbf{Paper:} 9-page technical report
+\end{center}
+
+\end{document}

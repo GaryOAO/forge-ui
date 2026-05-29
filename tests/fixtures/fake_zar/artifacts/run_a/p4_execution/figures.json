@@ -1,0 +1,4 @@
+[
+  {"path": "/tmp/fig1.png", "name": "fig1.png", "size_bytes": 12000, "caption": "accuracy vs epoch", "metric": "accuracy"},
+  {"path": "/tmp/fig2.png", "name": "fig2.png", "size_bytes": 10500, "caption": "loss curve", "metric": "loss"}
+]

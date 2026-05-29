@@ -1,0 +1,92 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{shapes, calc}
+
+\definecolor{srcKA}{HTML}{C2410C}
+\definecolor{srcCE}{HTML}{0E7490}
+\definecolor{srcP6}{HTML}{6B21A8}
+\definecolor{srcCMP}{HTML}{4B5563}
+\definecolor{rowAlt}{HTML}{F8FAFC}
+
+\begin{document}
+\small
+\sffamily
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{5.6cm}lp{8.2cm}@{}}
+\toprule
+\textbf{\verb|\section{Limitations}| bullet (released paper)} & \textbf{Source} & \textbf{Traceable to (audit verdict)}\\
+\midrule
+
+\rowcolor{rowAlt}
+Scale: 5 epochs / 64-dim synth / 2-layer MLP --- too minimal.
+& \textcolor{srcKA}{\textbf{kill\_arg}} (critical)
+& \textit{``5 epochs, 64-dim synthetic data, 2-layer MLP --- too minimal to meaningfully test\ldots''}\\
+
+Metric saturation: alignment $\sim$0.995, non-discriminative.
+& \textcolor{srcKA}{\textbf{kill\_arg}} (critical)
+& \textit{``Alignment saturates at $\sim$0.995 across all methods\ldots''}\\
+
+\rowcolor{rowAlt}
+Statistical power: diffs within 1 SD, only 3 seeds.
+& \textcolor{srcKA}{\textbf{kill\_arg}} (major)
+& \textit{``Accuracy differences fall within one SD ($\sim$2.7\%) with only three seeds\ldots''}\\
+
+Uninformative null result.
+& \textcolor{srcKA}{\textbf{kill\_arg}} (critical)
+& Derived from negative-result attack point.\\
+
+\rowcolor{rowAlt}
+Limited contribution.
+& \textcolor{srcKA}{\textbf{kill\_arg}} (major)
+& Scope-of-contribution adversarial point.\\
+
+Lack of actionable knowledge.
+& \textcolor{srcKA}{\textbf{kill\_arg}} (minor)
+& \textit{``no concrete methodological recommendations''}\\
+
+\rowcolor{rowAlt}
+\textbf{Claim support: only 48\% of claims directly supported.}
+& \textcolor{srcCE}{\textbf{claim\_evid}}
+& \texttt{support\_ratio = 11/23 = 47.8\%} (computed by hybrid det.+LLM auditor; the 48\% appears verbatim in the paper).\\
+
+Evidence relevance limited.
+& \textcolor{srcP6}{\textbf{p6\_review}}
+& \texttt{evidence\_relevance = 2/5}\\
+
+\rowcolor{rowAlt}
+Falsifiability: experiment not designed to falsify.
+& \textcolor{srcP6}{\textbf{p6\_review}}
+& \texttt{falsifiability\_quality = 2/5}\\
+
+Argument coherence weak.
+& \textcolor{srcP6}{\textbf{p6\_review}}
+& \texttt{argument\_coherence = 2/5}\\
+
+\rowcolor{rowAlt}
+\textbf{Methodological rigor insufficient.}
+& \textcolor{srcP6}{\textbf{p6\_review}}
+& \texttt{methodological\_rigor = 1/5} (lowest score)\\
+
+Lack of diagnostic insight.
+& \textcolor{srcCMP}{\textbf{composite}}
+& Combines methodological\_rigor=1 + kill\_arg ``does not isolate factors''.\\
+
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tikzpicture}
+  \node[font=\sffamily\footnotesize\itshape, text width=14cm, align=left] at (0,0) {
+    \textbf{Property:} every released-paper Limitations bullet maps to a specific audit hint.
+    Zero invented limitations.  \texttt{prompts/p5b\_revision/system.md} explicitly forbids LLM
+    from referencing issues the audit chain did not raise.
+  };
+\end{tikzpicture}
+
+\end{document}

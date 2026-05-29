@@ -1,0 +1,14 @@
+node_modules/
+.state/*.log
+.state/*.tmp.*
+*.swp
+*.swo
+.DS_Store
+.env
+.env.local
+tests/fixtures/fake_zar/artifacts/*/.ai4s_archived
+.playwright-mcp/
+baai_submission/video/raw_record/
+baai_submission/video/out_v9/
+baai_submission/video/out_v10/
+baai_submission/video/tts_cache/

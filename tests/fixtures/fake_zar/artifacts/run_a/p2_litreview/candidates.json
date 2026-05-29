@@ -1,0 +1,19 @@
+[
+  {"title": "InfoNCE Revisited", "authors": ["Smith"], "year": 2024, "arxiv_id": "2024.0001"},
+  {"title": "Temperature Matters", "authors": ["Brown"], "year": 2023, "arxiv_id": "2023.0042"},
+  {"title": "Adaptive Contrast", "authors": ["Lee"], "year": 2024, "arxiv_id": "2024.0099"},
+  {"title": "Hard Sample Mining", "authors": ["Zhang"], "year": 2024, "arxiv_id": "2024.0150"},
+  {"title": "InfoNCE Bound Analysis", "authors": ["Wang"], "year": 2025, "arxiv_id": "2025.0003"},
+  {"title": "Contrastive Survey", "authors": ["Doe"], "year": 2024, "arxiv_id": "2024.0200"},
+  {"title": "Sample Difficulty Heuristic", "authors": ["Lin"], "year": 2024, "arxiv_id": "2024.0244"},
+  {"title": "SimCLR Variants", "authors": ["Chen"], "year": 2023, "arxiv_id": "2023.0500"},
+  {"title": "Per-sample Temperature", "authors": ["Park"], "year": 2024, "arxiv_id": "2024.0710"},
+  {"title": "MoCo v4", "authors": ["He"], "year": 2024, "arxiv_id": "2024.0800"},
+  {"title": "BYOL Reproduction", "authors": ["Grill"], "year": 2024, "arxiv_id": "2024.0900"},
+  {"title": "InfoNCE Theory", "authors": ["Tian"], "year": 2024, "arxiv_id": "2024.1000"},
+  {"title": "Sim-CLR Hyperparams", "authors": ["Garg"], "year": 2024, "arxiv_id": "2024.1100"},
+  {"title": "Contrastive Margins", "authors": ["Sun"], "year": 2024, "arxiv_id": "2024.1200"},
+  {"title": "VICReg Revisited", "authors": ["Bardes"], "year": 2023, "arxiv_id": "2023.1300"},
+  {"title": "Augmentation Strength", "authors": ["Khosla"], "year": 2022, "arxiv_id": "2022.1400"},
+  {"title": "Self-Sup Survey", "authors": ["Jaiswal"], "year": 2022, "arxiv_id": "2022.1500"}
+]

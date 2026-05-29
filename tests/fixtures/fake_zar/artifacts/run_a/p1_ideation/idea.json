@@ -1,0 +1,12 @@
+{
+  "title": "Task-adaptive Temperature for InfoNCE",
+  "problem": "Static temperature fails on mixed-difficulty batches.",
+  "hypothesis": "Per-sample adaptive temperature closes the gap.",
+  "novelty_claims": ["adaptive temperature mechanism", "per-sample gradient analysis"],
+  "expected_contribution": "+2% accuracy on ImageNet",
+  "risk_factors": ["computational overhead"],
+  "novelty_score": 0.72,
+  "falsifiable_predictions": [
+    {"metric_name": "accuracy", "threshold": 0.85}
+  ]
+}

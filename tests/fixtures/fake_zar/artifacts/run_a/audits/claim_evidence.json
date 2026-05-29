@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "verdict": "PASS",
+  "total_claims": 3,
+  "supported": 3,
+  "partial": 0,
+  "unsupported": 0,
+  "support_ratio": 1.0,
+  "summary": "All 3 numeric claims supported by metrics.json."
+}

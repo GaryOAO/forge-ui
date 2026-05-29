@@ -1,0 +1,112 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usetikzlibrary{shapes.geometric, shapes.misc, arrows.meta, positioning, calc, fit, backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  >=Latex,
+  phase/.style={
+    rectangle, rounded corners=4pt, draw=black!30, fill=white, thick,
+    minimum width=2.0cm, minimum height=1.0cm,
+    align=center, drop shadow={shadow xshift=0pt, shadow yshift=-1.2pt, opacity=0.18}
+  },
+  audit/.style={
+    rectangle, rounded corners=4pt, draw=orange!70!brown, fill=orange!10, thick,
+    minimum width=2.0cm, minimum height=0.85cm,
+    align=center, font=\sffamily\footnotesize
+  },
+  revise/.style={
+    rectangle, rounded corners=4pt, draw=red!60!brown, fill=red!8, ultra thick,
+    minimum width=2.4cm, minimum height=1.0cm,
+    align=center
+  },
+  decision/.style={
+    diamond, draw=black!50, fill=yellow!10, thick, aspect=2,
+    inner sep=2pt, align=center, font=\sffamily\footnotesize
+  },
+  release/.style={
+    rectangle, rounded corners=4pt, draw=green!50!black, fill=green!10, thick,
+    minimum width=2.6cm, minimum height=1.0cm,
+    align=center
+  },
+  arrow/.style={->, thick, black!60},
+  loopback/.style={->, very thick, red!70!brown, dashed},
+  group/.style={rounded corners=8pt, draw=black!12, fill=black!2, inner sep=10pt}
+]
+
+% Linear pipeline P1-P5 (top row)
+\node[phase] (p1) {\textbf{P1}\\Ideation};
+\node[phase, right=0.7cm of p1] (p2) {\textbf{P2}\\Literature};
+\node[phase, right=0.7cm of p2] (p3) {\textbf{P3}\\Design};
+\node[phase, right=0.7cm of p3] (p4) {\textbf{P4}\\Execute};
+\node[phase, right=0.7cm of p4] (p5) {\textbf{P5}\\Writing};
+
+\draw[arrow] (p1) -- (p2);
+\draw[arrow] (p2) -- (p3);
+\draw[arrow] (p3) -- (p4);
+\draw[arrow] (p4) -- (p5);
+
+% P4 self-heal loop (curved)
+\draw[arrow, blue!60!black, thick]
+  (p4.south) ++ (0,-0.18)
+  to[out=-160, in=-20, looseness=1.2]
+  node[below, font=\sffamily\scriptsize\itshape, midway] {self-heal on rc≠0}
+  ($(p4.south) + (-0.65,-0.18)$)
+  -- ($(p4.south) + (-0.65,0)$);
+
+% Audit chain (middle row)
+\node[audit, below=2.0cm of $(p3)!0.5!(p4)$, xshift=-1.2cm] (dv) {Domain\\Verifier};
+\node[audit, right=0.4cm of dv] (ce) {Claim-\\Evidence};
+\node[audit, right=0.4cm of ce] (pca) {Paper-\\Claim};
+\node[audit, right=0.4cm of pca] (ca) {Citation\\Audit};
+\node[audit, right=0.4cm of ca] (ka) {Kill-\\Argument};
+
+\node[phase, right=0.65cm of ka, fill=blue!4, draw=blue!40] (p6) {\textbf{P6}\\Review};
+
+% Group box around audit chain
+\begin{pgfonlayer}{background}
+  \node[group, fit=(dv)(ka), label={[font=\sffamily\footnotesize\bfseries, anchor=south west, xshift=4pt]above left:Audit chain (cross-vendor)}] {};
+\end{pgfonlayer}
+
+% P5 → audit chain arrow
+\draw[arrow] (p5.south) -- ($(p5.south) + (0,-0.5)$) -| (dv.north);
+\draw[arrow] (p5.south) -- ($(p5.south) + (0,-0.5)$) -| (ce.north);
+\draw[arrow] (p5.south) -- ($(p5.south) + (0,-0.5)$) -| (pca.north);
+\draw[arrow] (p5.south) -- ($(p5.south) + (0,-0.5)$) -| (ca.north);
+\draw[arrow] (p5.south) -- ($(p5.south) + (0,-0.5)$) -| (ka.north);
+\draw[arrow] (p5.south) -- ($(p5.south) + (0,-0.5)$) -| (p6.north);
+
+% collect_revision_hints + decision
+\node[draw=black!20, rounded corners=3pt, fill=yellow!5, below=1.1cm of $(pca)!0.5!(ca)$, minimum width=4.2cm, minimum height=0.7cm, align=center, font=\sffamily\footnotesize] (collect) {\texttt{collect\_revision\_hints()} : aggregate 5 audits + P6};
+
+\draw[arrow, gray] (dv.south) -- (collect.north -| dv.south);
+\draw[arrow, gray] (ce.south) -- (collect.north -| ce.south);
+\draw[arrow, gray] (pca.south) -- (collect.north -| pca.south);
+\draw[arrow, gray] (ca.south) -- (collect.north -| ca.south);
+\draw[arrow, gray] (ka.south) -- (collect.north -| ka.south);
+\draw[arrow, gray] (p6.south) -- ($(p6.south) + (0,-0.4)$) -| (collect.east);
+
+\node[decision, below=0.7cm of collect] (decide) {blocking\\hints?};
+\draw[arrow] (collect) -- (decide);
+
+% Branches
+\node[release, right=1.4cm of decide] (release) {Release\\\small (audit clear)};
+\draw[arrow, green!50!black, thick] (decide) -- node[above, font=\sffamily\scriptsize] {no} (release);
+
+\node[decision, below=0.6cm of decide] (budget) {budget\\exhausted?};
+\draw[arrow] (decide) -- node[right, font=\sffamily\scriptsize] {yes} (budget);
+
+\node[revise, left=1.4cm of decide] (revise) {\textbf{P5b}\\Revision};
+\draw[arrow] (budget.west) to[out=180, in=-90] node[below, font=\sffamily\scriptsize] {no $\rightarrow$ revise} (revise.south);
+
+\node[release, fill=orange!10, draw=orange!70!brown, below=0.6cm of budget] (accept) {Accept w/\\Limitations};
+\draw[arrow, orange!70!brown, thick] (budget) -- node[right, font=\sffamily\scriptsize] {yes} (accept);
+
+% Loop back from P5b
+\draw[loopback] (revise.north)
+  to[out=90, in=180, looseness=1.1]
+  node[above, font=\sffamily\scriptsize\itshape, sloped] {patches paper.tex}
+  (p5.west);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "verdict": "PASS",
+  "summary": "All citations check out.",
+  "citations": [
+    {"key": "Smith2024", "existence": "YES", "metadata": "matches", "verdict": "KEEP"}
+  ]
+}

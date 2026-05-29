@@ -1,0 +1,19 @@
+datasets:
+  - cifar10
+  - imagenet1k
+baselines:
+  - simclr
+  - moco_v3
+  - byol
+metrics:
+  - accuracy
+  - f1
+ablations:
+  - name: no_temp
+  - name: fixed_global_tau
+compute_budget:
+  max_seconds: 300
+falsifiable_predictions:
+  - metric_name: accuracy
+    threshold: 0.85
+implementation_outline: sketch

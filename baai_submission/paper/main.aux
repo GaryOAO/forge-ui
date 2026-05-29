@@ -1,0 +1,71 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{lu2024aiscientist,si2024genai,gaia2024}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}System Overview}{2}{section.2}\protected@file@percent }
+\newlabel{sec:system}{{2}{2}{System Overview}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{The seven phases.}{2}{section*.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {The Forge pipeline and its two-level closed loop.} Seven phases run left-to-right (Execute self-heals on non-zero return code). After Writing, five cross-vendor audits plus a six-dimension review feed \texttt  {collect\_revision\_hints()}, which \emph  {classifies} each blocking hint. \textbf  {Experimental} hints route to \textbf  {Retrain} (modify the code, re-train, re-write, re-audit --- the red loop back to Execute). \textbf  {Writing} hints, or experimental hints once the retrain budget is spent, route to \textbf  {Revision} (patch \texttt  {paper.tex}, re-audit). When both budgets are exhausted, the system emits an audit-grounded \emph  {Accept-with-Limitations}.}}{3}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:pipeline}{{1}{3}{\textbf {The Forge pipeline and its two-level closed loop.} Seven phases run left-to-right (Execute self-heals on non-zero return code). After Writing, five cross-vendor audits plus a six-dimension review feed \texttt {collect\_revision\_hints()}, which \emph {classifies} each blocking hint. \textbf {Experimental} hints route to \textbf {Retrain} (modify the code, re-train, re-write, re-audit --- the red loop back to Execute). \textbf {Writing} hints, or experimental hints once the retrain budget is spent, route to \textbf {Revision} (patch \texttt {paper.tex}, re-audit). When both budgets are exhausted, the system emits an audit-grounded \emph {Accept-with-Limitations}}{figure.caption.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The five audits. Each writes a JSON verdict (PASS/WARN/FAIL/SKIP) plus structured detail that the hint aggregator turns into actionable, classifiable hints.}}{3}{table.caption.5}\protected@file@percent }
+\newlabel{tab:audits}{{1}{3}{The five audits. Each writes a JSON verdict (PASS/WARN/FAIL/SKIP) plus structured detail that the hint aggregator turns into actionable, classifiable hints}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Five cross-vendor audits.}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}The Two-Level Closed Loop}{4}{section.3}\protected@file@percent }
+\newlabel{sec:loop}{{3}{4}{The Two-Level Closed Loop}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Aggregating and classifying verdicts}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The Retrain arm (experiment-level)}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}The Revision arm (writing-level)}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Bounded termination and accept-with-limitations}{4}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Transparency by Construction}{4}{section.4}\protected@file@percent }
+\newlabel{sec:ui}{{4}{4}{Transparency by Construction}{section.4}{}}
+\citation{he2016resnet}
+\citation{loshchilov2019adamw}
+\citation{loshchilov2017sgdr}
+\citation{kornblith2019cka}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Both counters are capped ($r\le K_r$, $w\le K_w$), so the loop terminates. In our \texttt  {deep} profile $K_r=1$, $K_w=3$.}}{5}{figure.caption.6}\protected@file@percent }
+\newlabel{alg:loop}{{2}{5}{Both counters are capped ($r\le K_r$, $w\le K_w$), so the loop terminates. In our \texttt {deep} profile $K_r=1$, $K_w=3$}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Case Study: Re-training into an Honest Negative Result}{5}{section.5}\protected@file@percent }
+\newlabel{sec:case}{{5}{5}{Case Study: Re-training into an Honest Negative Result}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Setup.}{5}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The dormant mechanism.}{5}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Retrain.}{5}{section*.11}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {The Forge frontend after the full closed-loop run.} The timeline shows product-named phases (Ideation, Literature, Design, Execute, Audit, Writing, Review, \textbf  {Retrain}, Revision) --- no internal phase codes. The Audit card is expanded, showing four PASS verdicts and the Kill-Argument \textbf  {FAIL} that triggered the loop. The \textbf  {Retrain} node (``2$\times $ attempts'') records the self-healed experiment re-run. The hero pill reads \texttt  {$\circlearrowleft $ 4/3 $\cdot $ accept with limitations}; the sidebar shows live CPU/MEM/GPU bars.}}{6}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:ui}{{3}{6}{\textbf {The Forge frontend after the full closed-loop run.} The timeline shows product-named phases (Ideation, Literature, Design, Execute, Audit, Writing, Review, \textbf {Retrain}, Revision) --- no internal phase codes. The Audit card is expanded, showing four PASS verdicts and the Kill-Argument \textbf {FAIL} that triggered the loop. The \textbf {Retrain} node (``2$\times $ attempts'') records the self-healed experiment re-run. The hero pill reads \texttt {$\circlearrowleft $ 4/3 $\cdot $ accept with limitations}; the sidebar shows live CPU/MEM/GPU bars}{figure.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Transparency in practice. Nothing in the loop is a black box: the exact prompts, the re-training, and every verdict are inspectable.}}{6}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:transparency}{{4}{6}{Transparency in practice. Nothing in the loop is a black box: the exact prompts, the re-training, and every verdict are inspectable}{figure.caption.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Re-audit and honest closure.}{6}{section*.13}\protected@file@percent }
+\citation{lu2024aiscientist}
+\citation{si2024genai}
+\citation{gaia2024}
+\citation{madaan2023selfrefine}
+\citation{zheng2023judge}
+\citation{zheng2023judge}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {What the Retrain arm surfaced} (full CIFAR-10, ResNet-18, 3 seeds). \emph  {(A)} Before retrain the adaptive trigger is dormant, so the proposed schedule equals the ablation ($87.9\%$); after retrain the trigger fires and accuracy collapses to $75.9\%$ ($-12$ pts, below the strong baseline). \emph  {(B)} After retrain, accuracy vs.\ feature retention inverts the hypothesis: the proposed method retains the most pretrained structure yet generalises the least.}}{7}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:result}{{5}{7}{\textbf {What the Retrain arm surfaced} (full CIFAR-10, ResNet-18, 3 seeds). \emph {(A)} Before retrain the adaptive trigger is dormant, so the proposed schedule equals the ablation ($87.9\%$); after retrain the trigger fires and accuracy collapses to $75.9\%$ ($-12$ pts, below the strong baseline). \emph {(B)} After retrain, accuracy vs.\ feature retention inverts the hypothesis: the proposed method retains the most pretrained structure yet generalises the least}{figure.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Disabling vs.\ enabling the Retrain arm on the same run. Writing-level revision cannot manufacture knowledge; experiment-level retrain can.}}{7}{table.caption.17}\protected@file@percent }
+\newlabel{tab:contrast}{{2}{7}{Disabling vs.\ enabling the Retrain arm on the same run. Writing-level revision cannot manufacture knowledge; experiment-level retrain can}{table.caption.17}{}}
+\@writefile{toc}{\contentsline {paragraph}{Bullets are traceable, not hallucinated.}{7}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the loop bought us.}{7}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Related Work}{7}{section.6}\protected@file@percent }
+\newlabel{sec:related}{{6}{7}{Related Work}{section.6}{}}
+\bibdata{ref}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces \textbf  {Every Limitations bullet traces to an audit hint.} Left: the audits that raised blocking hints (Kill-Argument $\times 6$, Review $\times 1$). Right: the seven bullets in the released paper's \texttt  {\textbackslash section\{Limitations\}}, each connected to its source. Zero bullets reference issues the audits did not raise.}}{8}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:mapping}{{6}{8}{\textbf {Every Limitations bullet traces to an audit hint.} Left: the audits that raised blocking hints (Kill-Argument $\times 6$, Review $\times 1$). Right: the seven bullets in the released paper's \texttt {\textbackslash section\{Limitations\}}, each connected to its source. Zero bullets reference issues the audits did not raise}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Limitations and Future Work}{8}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{8}{section.8}\protected@file@percent }
+\bibcite{he2016resnet}{{1}{2016}{{He et~al.}}{{He, Zhang, Ren, and Sun}}}
+\bibcite{kornblith2019cka}{{2}{2019}{{Kornblith et~al.}}{{Kornblith, Norouzi, Lee, and Hinton}}}
+\bibcite{loshchilov2017sgdr}{{3}{2017}{{Loshchilov \& Hutter}}{{Loshchilov and Hutter}}}
+\bibcite{loshchilov2019adamw}{{4}{2019}{{Loshchilov \& Hutter}}{{Loshchilov and Hutter}}}
+\bibcite{lu2024aiscientist}{{5}{2024}{{Lu et~al.}}{{Lu, Lu, Lange, Foerster, Clune, and Ha}}}
+\bibcite{madaan2023selfrefine}{{6}{2023}{{Madaan et~al.}}{{Madaan, Tandon, Gupta, Hallinan, Gao, Wiegreffe, Alon, Dziri, Prabhumoye, Yang, et~al.}}}
+\bibcite{gaia2024}{{7}{2024}{{Mialon et~al.}}{{Mialon, Fourrier, Wolf, LeCun, and Scialom}}}
+\bibcite{si2024genai}{{8}{2025}{{Si et~al.}}{{Si, Yang, and Hashimoto}}}
+\bibcite{zheng2023judge}{{9}{2023}{{Zheng et~al.}}{{Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li, Li, Xing, Zhang, Gonzalez, and Stoica}}}
+\bibstyle{ref}
+\gdef \@abspage@last{9}

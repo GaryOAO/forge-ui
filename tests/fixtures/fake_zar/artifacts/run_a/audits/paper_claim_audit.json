@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "verdict": "PASS",
+  "summary": "All numeric claims trace to evidence.",
+  "claims": [
+    {"claim_id": 1, "location": "Results", "paper_text": "87.3%", "paper_value": "0.873", "evidence_value": "0.873", "status": "exact_match", "failure_mode": "none"}
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {"key": "Smith2024", "title": "InfoNCE Revisited", "authors": ["Smith"], "year": 2024, "venue": "NeurIPS"},
+  {"key": "Brown2023", "title": "Temperature Matters", "authors": ["Brown"], "year": 2023, "venue": "ICML"},
+  {"key": "Lee2024", "title": "Adaptive Contrast", "authors": ["Lee"], "year": 2024, "venue": "ICLR"},
+  {"key": "Zhang2024", "title": "Hard Sample Mining", "authors": ["Zhang"], "year": 2024, "venue": "CVPR"},
+  {"key": "Wang2025", "title": "InfoNCE Bound Analysis", "authors": ["Wang"], "year": 2025, "venue": "arXiv"},
+  {"key": "Doe2024", "title": "Contrastive Survey", "authors": ["Doe"], "year": 2024, "venue": "TPAMI"},
+  {"key": "Lin2024", "title": "Sample Difficulty", "authors": ["Lin"], "year": 2024, "venue": "ICLR"},
+  {"key": "Chen2023", "title": "SimCLR Variants", "authors": ["Chen"], "year": 2023, "venue": "ICML"},
+  {"key": "Park2024", "title": "Per-sample Temp", "authors": ["Park"], "year": 2024, "venue": "AAAI"},
+  {"key": "He2024", "title": "MoCo v4", "authors": ["He"], "year": 2024, "venue": "CVPR"},
+  {"key": "Grill2024", "title": "BYOL Reproduction", "authors": ["Grill"], "year": 2024, "venue": "ICML"},
+  {"key": "Tian2024", "title": "InfoNCE Theory", "authors": ["Tian"], "year": 2024, "venue": "NeurIPS"},
+  {"key": "Garg2024", "title": "SimCLR Hyperparams", "authors": ["Garg"], "year": 2024, "venue": "TMLR"}
+]

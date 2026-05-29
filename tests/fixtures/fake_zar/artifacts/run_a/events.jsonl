@@ -1,0 +1,15 @@
+{"phase":"p1_ideation","ts":1714000010,"event":"attempt_start","attempt":1}
+{"phase":"p1_ideation","ts":1714000022,"event":"attempt_end","attempt":1,"ok":true,"reason":"ok","elapsed":12.3,"metrics":{"tokens_in":1500,"tokens_out":800,"novelty_score":0.7}}
+{"phase":"p2_litreview","ts":1714000030,"event":"attempt_start","attempt":1}
+{"phase":"p2_litreview","ts":1714000035,"event":"research_query_start","query":"contrastive learning temperature","index":1,"total":2}
+{"phase":"p2_litreview","ts":1714000040,"event":"research_source_result","source":"arxiv","query":"contrastive learning temperature","returned":10,"new_candidates":10,"total_candidates":10,"top_titles":["T1","T2","T3"],"duration_s":4.5}
+{"phase":"p2_litreview","ts":1714000045,"event":"research_source_result","source":"semantic_scholar","query":"contrastive learning temperature","returned":10,"new_candidates":7,"total_candidates":17,"top_titles":["T4","T5","T6"],"duration_s":3.2}
+{"phase":"p2_litreview","ts":1714000110,"event":"attempt_end","attempt":1,"ok":true,"reason":"ok","elapsed":80,"metrics":{"tokens_in":8000,"tokens_out":6000,"candidates":17,"selected":13,"recent_2024_plus":5}}
+{"phase":"p3_expdesign","ts":1714000115,"event":"attempt_start","attempt":1}
+{"phase":"p3_expdesign","ts":1714000260,"event":"attempt_end","attempt":1,"ok":true,"reason":"ok","elapsed":145,"metrics":{"tokens_in":5000,"tokens_out":4000,"baselines":3,"ablations":2}}
+{"phase":"p4_execution","ts":1714000265,"event":"attempt_start","attempt":1}
+{"phase":"p4_execution","ts":1714000460,"event":"attempt_end","attempt":1,"ok":true,"reason":"ok","elapsed":195,"metrics":{"tokens_in":10000,"tokens_out":8000,"returncode":0,"n_metric_keys":4,"n_figures":2}}
+{"phase":"p5_writing","ts":1714000465,"event":"attempt_start","attempt":1}
+{"phase":"p5_writing","ts":1714000645,"event":"attempt_end","attempt":1,"ok":true,"reason":"ok","elapsed":180,"metrics":{"tokens_in":15000,"tokens_out":12000,"pdf_compiled":true,"page_count":4,"tex_length":8500}}
+{"phase":"p6_review","ts":1714000650,"event":"attempt_start","attempt":1}
+{"phase":"p6_review","ts":1714000760,"event":"attempt_end","attempt":1,"ok":true,"reason":"ok","elapsed":110,"metrics":{"tokens_in":12000,"tokens_out":6000,"avg_score":3.83,"recommendation":"accept"}}

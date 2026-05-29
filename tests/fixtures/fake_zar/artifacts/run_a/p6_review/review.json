@@ -1,0 +1,17 @@
+{
+  "scores": {
+    "evidence_relevance": 4,
+    "falsifiability_quality": 4,
+    "scope_calibration": 3,
+    "argument_coherence": 4,
+    "exploration_integrity": 4,
+    "methodological_rigor": 4
+  },
+  "summary": "Solid contribution with clean ablations.",
+  "strengths": ["Clear hypothesis", "Per-sample tau is novel"],
+  "weaknesses": ["Narrow venue", "Single architecture tested"],
+  "questions": ["How does this scale to 1B+ params?"],
+  "_model_recommendation": "accept",
+  "recommendation": "accept",
+  "actionable_revisions": ["Add ViT-scale experiment"]
+}

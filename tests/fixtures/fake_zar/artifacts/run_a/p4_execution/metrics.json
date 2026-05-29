@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.873,
+  "f1": 0.811,
+  "loss": 0.123,
+  "synthetic_data": false,
+  "seeds": [0, 1, 2],
+  "baseline_accuracy": 0.831
+}
